@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>超前部屬你的職涯 期末報告 — NTU AirSense：總圖智慧呼吸計畫 </title>
+<style>
+  :root{
+    --teal:#0e7490; --teal-d:#0c4a6e; --red:#b91c1c; --amber:#b45309;
+    --ink:#1e293b; --muted:#64748b; --line:#e2e8f0; --bg:#f8fafc;
+  }
+  *{box-sizing:border-box;}
+  body{
+    font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;
+    color:var(--ink); line-height:1.75; margin:0; background:#fff;
+    font-size:16px;
+  }
+  .wrap{max-width:880px; margin:0 auto; padding:48px 40px;}
+  h1{font-size:30px; color:var(--teal-d); margin:0 0 6px; line-height:1.3;}
+  h2{font-size:23px; color:var(--teal-d); border-bottom:3px solid var(--teal);
+     padding-bottom:8px; margin:46px 0 18px;}
+  h3{font-size:18px; color:var(--teal); margin:26px 0 10px;}
+  .sub{color:var(--muted); font-size:15px; margin:0 0 4px;}
+  .lead{font-size:17px; background:var(--bg); border-left:5px solid var(--teal);
+        padding:16px 20px; border-radius:0 8px 8px 0; margin:22px 0;}
+  .thesis{background:linear-gradient(135deg,#ecfeff,#f0f9ff); border:2px solid var(--teal);
+          border-radius:12px; padding:20px 24px; margin:24px 0;}
+  .thesis b{color:var(--teal-d);}
+  figure{margin:24px 0; text-align:center; page-break-inside:avoid;}
+  figure img{max-width:100%; border:1px solid var(--line); border-radius:8px;}
+  figcaption{font-size:14px; color:var(--muted); margin-top:8px;}
+  table{width:100%; border-collapse:collapse; margin:18px 0; font-size:14.5px;}
+  th,td{border:1px solid var(--line); padding:9px 12px; text-align:left; vertical-align:top;}
+  th{background:var(--teal); color:#fff; font-weight:600;}
+  tr:nth-child(even){background:var(--bg);}
+  .kpi-row{display:flex; gap:14px; flex-wrap:wrap; margin:20px 0;}
+  .kpi{flex:1 1 150px; background:var(--bg); border:1px solid var(--line);
+       border-radius:10px; padding:14px 16px; text-align:center;}
+  .kpi .n{font-size:28px; font-weight:800; color:var(--teal-d);}
+  .kpi .l{font-size:13px; color:var(--muted); margin-top:2px;}
+  .callout{border-radius:10px; padding:14px 18px; margin:18px 0; font-size:15px;}
+  .c-key{background:#fef2f2; border-left:5px solid var(--red);}
+  .c-good{background:#ecfdf5; border-left:5px solid #047857;}
+  .c-note{background:#fffbeb; border-left:5px solid var(--amber);}
+  .c-info{background:#eff6ff; border-left:5px solid var(--teal);}
+  .tag{display:inline-block; background:var(--teal); color:#fff; font-size:12px;
+       padding:2px 10px; border-radius:20px; margin-right:6px;}
+  .tag.road{background:var(--amber);} .tag.ally{background:#047857;}
+  .qr-box{display:flex; gap:24px; align-items:center; background:var(--bg);
+          border:2px dashed var(--teal); border-radius:12px; padding:22px; margin:24px 0;}
+  .qr-box img{width:150px; height:150px;}
+  .placeholder{background:repeating-linear-gradient(45deg,#f1f5f9,#f1f5f9 12px,#e2e8f0 12px,#e2e8f0 24px);
+       border:2px dashed var(--muted); border-radius:10px; padding:40px 20px; text-align:center;
+       color:var(--muted); font-size:15px; margin:20px 0;}
+  .footnote{font-size:13px; color:var(--muted); border-top:1px solid var(--line);
+            margin-top:8px; padding-top:6px;}
+  ol li,ul li{margin:6px 0;}
+  .section-break{page-break-before:always;}
+  /* 螢幕顯示動畫 GIF，列印時 fallback 到靜圖 */
+  .anim-print{display:none;}
+  @media print{
+    .wrap{padding:0; max-width:100%;}
+    body{font-size:12pt;}
+    h2{margin-top:30px;}
+    a{color:var(--ink); text-decoration:none;}
+    .anim-screen{display:none !important;}
+    .anim-print{display:block !important;}
+    @page{margin:1.6cm;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ===================== 封面 ===================== -->
+<p class="sub">臺灣大學 · 期末專題報告 · 2026 上學期</p>
+<h1>NTU AirSense — 總圖 B1 空氣品質診斷與解決方案</h1>
+<p class="sub">問卷統計 · CO₂ 傳輸模擬 · 文獻對標 · 線上 App</p>
+</p>第二組組員：王榮椿 廖畇評 Andrius 孟德宣 嚴邦華 林玫杏 施博元 </p>
+
+<div class="thesis">
+<p style="margin:0;"><b>專案簡介：本專案以國立臺灣大學總圖書館B1為實踐場域，針對校園內最核心的學術自習空間進行空氣品質與動態環境優化。以問卷調查與空氣動力學模擬，分別探究主觀與客觀空氣品質的好壞，有80%的人認為空氣不好，且希望有一個改善的方法，在2D空氣度動力學模擬中發現，場域人數大約超越100人就會出現嚴重的空氣問題。參考國外研究，我們擬定了一套分機段、低風險的的後續執行計畫。 
+</p>
+</div>
+
+<div class="c-info callout">
+<b>📱 線上 App（live demo）：</b>
+<a href="https://air-sense-three.vercel.app">https://air-sense-three.vercel.app</a>　|
+原始碼：<a href="https://github.com/dorisericchatgpt-Gemeni/AirSense">GitHub</a>（詳見第五章與末頁 QR code）
+
+</div>
+
+<!-- ===================== 第 1 章 ===================== -->
+<h2>一、研究介紹</h2>
+
+<p class="lead">
+</b>總圖 B1「悶」是一個常見但模糊的抱怨。為了更客觀的理解圖書館到底有多悶，我們使用了三種分析方法：
+1. 問卷（主觀體感）2. COMSOL CO₂ 傳輸模擬（客觀物理）3.國際文獻對標。用三種判斷此問題是否真實存在。並在文案最後提出
+一條<b>分階段、低風險</b>的後續驗證與改善路徑。配套的 AirSense App 為解決方案的使用者介面層。
+<p>
+室內空氣品質（IAQ）對學習表現有實證影響：當室內 CO₂ 濃度升高，認知表現、決策能力與專注力會顯著下降
+（Satish et al., 2012；Allen et al., 2016，皆刊於 <i>Environmental Health Perspectives</i>）。
+圖書館為高密度、長停留、高度依賴專注的空間，空氣品質惡化將直接影響其核心功能。
+</p>
+
+
+<!-- ===================== 第 2 章 ===================== -->
+<h2 class="section-break">二、問卷結果</h2>
+
+同一個空間，使用者的體感卻互相矛盾：有人認為總圖 B1「悶到讀不下書」，
+也有人主張「總圖是全台大空氣最好的地方」。主觀感受無法仲裁這個分歧。
+</p>
+
+<p>以下兩句皆為本問卷的真實開放回應：</p>
+<ul>
+  <li>「很厲害欸，之前都只有感覺，沒想到不是只有我這樣想！」</li>
+  <li>「總圖空氣品質很好啊，我朋友的 PM2.5 機器顯示總圖是全台大空氣最好的地方。」</li>
+</ul>
+<b>核心問題：主觀體感彼此矛盾，無法作為判準，因此我們需要更完整的推論統計，如下。</b>
+<p class="sub">N = 40，15 題（14 結構化 + 1 開放題）。完整推論統計見附錄問卷報告。</p>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="n">80%</div><div class="l">讀書時出現症狀<br>(CI 65–90%)</div></div>
+  <div class="kpi"><div class="n">67.5%</div><div class="l">嗜睡 / 疲倦</div></div>
+  <div class="kpi"><div class="n">45%</div><div class="l">難以集中</div></div>
+  <div class="kpi"><div class="n">70%</div><div class="l">認為人多時更差</div></div>
+</div>
+
+<figure>
+  <img src="report_assets/fig_survey_headline.png" alt="問卷關鍵數字">
+  <figcaption>圖 2-1　問卷關鍵數字：問題存在（紅）與需求強烈（藍）。N=40。</figcaption>
+</figure>
+
+<h3>2.1 統計檢定</h3>
+<table>
+  <tr><th>檢定</th><th>結果</th><th>說明</th></tr>
+  <tr><td>空品差 × 效率受影響<br>(Fisher exact)</td><td>OR = 13.3，p &lt; 0.001</td>
+      <td>覺得空品差者，自評效率受影響的勝算約為 13 倍</td></tr>
+  <tr><td>空品差 × 人多更差<br>(Fisher exact)</td><td>OR = 11.9，p &lt; 0.01</td>
+      <td>與「人潮 → CO₂ → 體感變差」的機制一致</td></tr>
+  <tr><td>四題負面體驗<br>(Cronbach α)</td><td>α = 0.77</td>
+      <td>量表內部一致，可視為同一構念的可信測量</td></tr>
+</table>
+
+<h3>2.2 健康機制：CO₂ 與認知損害的關聯</h3>
+<p>上述症狀的分布與國際文獻描述的 CO₂ 認知影響模式基本相同。空氣品質下降導致認知損傷有下列三個機制：</p>
+<table>
+  <tr><th>機制</th><th>說明</th><th>本專案數據對應</th></tr>
+  <tr><td><b>生理 → 認知</b></td>
+      <td>CO₂ 濃度升高與嗜睡、頭痛、專注力下降相關（Satish 2012；Allen 2016）。即使在 1000 ppm 量級，決策表現即可量測到下降。</td>
+      <td>67.5% 嗜睡/疲倦、45% 難以集中，與文獻症狀剖面相符</td></tr>
+  <tr><td><b>濃度閾值</b></td>
+      <td>本專案採 800 ppm 為「警告」帶（空氣新鮮度下降）、1200 ppm 為「臨界」帶（明顯悶感）。此為 proactive 管理帶，非醫療診斷門檻。</td>
+      <td>App 狀態列與推播即以此兩條線觸發</td></tr>
+  <tr><td><b>人流即污染源</b></td>
+      <td>坐姿成人 CO₂ 產生率約 0.0056 L/s（Persily &amp; de Jonge 2017），即每人每小時約 20 L。人數是室內 CO₂ 的主要來源。</td>
+      <td>70% 使用者感受「人多更差」，與此機制一致（§3 模擬亦驗證）</td></tr>
+</table>
+<div class="callout c-note">
+<b>限制：</b>問卷為自我陳述的資料，僅能支持「問題重要性與產品需求」，<b>不能證明 CO₂ 是上述症狀的單一成因</b>——
+悶熱感亦可能來自溫濕度、PM2.5（灰塵/舊書味）等因素混淆(開放性問題中也有人提到可能是因為舊書導致空氣品質不好)。完整的健康風險模型需同步監測 CO₂、溫濕度與 PM2.5 等有害物質。
+</div>
+
+<h3>2.3 使用者需求</h3>
+<div class="kpi-row">
+  <div class="kpi"><div class="n">90%</div><div class="l">願用即時空品地圖選座<br>(CI 77–96%)</div></div>
+  <div class="kpi"><div class="n">82.5%</div><div class="l">認為 CO₂ 推播有用<br>(CI 68–91%)</div></div>
+  <div class="kpi"><div class="n">77.5%</div><div class="l">偏好硬體解法<br>(循環扇+空調)</div></div>
+</div>
+<p>上述兩項比例的 95% 信賴區間下界（77%、68%）皆高於 50%，即使在不利的不確定範圍內，「多數使用者有需求」的結論仍成立。</p>
+
+<div class="callout c-note">
+<b>限制：</b>本問卷為便利樣本，存在自我選擇偏誤（self-selection bias）。N=40 屬 pilot 規模，
+單一比例誤差約 ±15%。因此結論以「方向性 + 信賴區間」呈現，不主張母體的精準點估計。
+若要主張全校代表性，需將樣本統計人數提升至 ≈100（±10%）或 385（±5%）。
+</div>
+
+<!-- ===================== 第 3 章 ===================== -->
+<h2 class="section-break">三、CO₂ 傳輸模擬</h2>
+<p class="sub">COMSOL 6.4 時間相依 CO₂ 傳輸模型；138 個天花板混合終端，D_eff = 0.05 m²/s（A/B 自習區，815 席容量配置）。</p>
+
+<p>(PPT 報告時以GIF 呈現，PDF無法呈現動態)<p>
+<p>模型以 58 人觀測代理情境（1.0× 通風）為基準，輸出 0–180 分鐘的 CO₂ 濃度演化。
+下方動畫呈現濃度隨時間在 A/B 區的分布變化（螢幕版為動畫，列印版為四時刻靜態快照）。</p>
+
+<figure>
+  <img class="anim-screen" src="report_assets/ntu_b1_study_ab_co2_simulation.gif" alt="CO₂ 濃度時間演化動畫">
+  <img class="anim-print" src="report_assets/ntu_b1_study_ab_co2_4panel.png" alt="CO₂ 濃度四時刻快照">
+  <figcaption>圖 3-1　CO₂ 濃度時間演化（58 人觀測代理，1.0× 通風，0–180 分鐘）。等值線為專案篩選用門檻，非實測暴露。</figcaption>
+</figure>
+
+<h3>3.1 人數臨界點</h3>
+<p>掃描人數 × 通風量後，最重要的發現是一個<b>人數臨界點</b>：人數從 90 增至更高時，
+A+B 區 120 分鐘後超過 1000 ppm 的面積比例急遽上升。</p>
+
+<figure>
+  <img src="report_assets/fig_critical_point.png" alt="人數臨界點">
+  <figcaption>圖 3-2　核心結論：人數從 90 增到 120 人，CO₂ 超標率（&gt;1000 ppm）由 4.5% 上升至約 70%，存在明顯臨界點。</figcaption>
+</figure>
+
+<div class="callout c-key">
+<b>此結論不依賴精密校正。</b>模型尚未現場校正，因此無法給出單一座位的精確 ppm 數值。
+但「存在臨界點、過了即急遽惡化」這個曲線<b>形狀</b>，源自質量守恆（人呼出 CO₂ vs 通風帶走），
+即使絕對數值有誤，趨勢亦不改變。模型的適用範圍與限制詳列於 3.3。
+</div>
+
+<h3>3.2 通風的影響</h3>
+<p>固定人數、改變新風量（0.5× / 1.0× / 1.5× ASHRAE 基準），可觀察通風對 CO₂ 累積的調節作用。
+下方兩支動畫分別為 408 人（50% 容量規劃基準）與 815 人（滿載）在三種通風量下的並列比較。</p>
+
+<figure>
+  <img class="anim-screen" src="report_assets/ntu_b1_study_ab_co2_average_load_ventilation_comparison.gif" alt="408 人三通風比較動畫">
+  <img class="anim-print" src="report_assets/fig_ventilation_lever.png" alt="通風效果靜圖">
+  <figcaption>圖 3-3　408 人（50% 容量）在 0.5× / 1.0× / 1.5× 通風下的 CO₂ 演化比較。提高新風量明顯壓低濃度。</figcaption>
+</figure>
+
+<figure>
+  <img class="anim-screen" src="report_assets/ntu_b1_study_ab_co2_max_capacity_ventilation_comparison.gif" alt="815 人三通風比較動畫">
+  <img class="anim-print" src="report_assets/fig_ventilation_lever.png" alt="通風效果靜圖">
+  <figcaption>圖 3-4　815 人（滿載）在三種通風下的 CO₂ 演化比較。滿載下即使 1.5× 通風仍 100% 超標，顯示通風並非單一解方。</figcaption>
+</figure>
+
+<div class="c-info callout">
+<b>通風敏感度（120 分鐘，A+B 平均 &gt;1000 ppm 面積比例）：</b>
+90 人時 0.5× 通風為 28.9%、1.0× 為 4.5%、1.5× 降至 0%。
+這替「智慧循環扇 / 需求控制通風」提供了物理依據——但僅在中低人數有效，滿載需搭配其他措施。
+</div>
+
+<h3>3.3 主觀與客觀的方向一致性</h3>
+<figure>
+  <img src="report_assets/fig_sim_survey_match.png" alt="模擬與問卷交叉驗證">
+  <figcaption>圖 3-5　問卷「70% 覺得人多更差」（主觀）與模擬「人多 → 超標率上升」（客觀）方向一致。此為方向性交叉驗證，非精確排名或因果宣稱。</figcaption>
+</figure>
+
+<div class="callout c-note">
+<b>模型限制（完整揭露）：</b>2D 平面假設垂直方向瞬間混合（未含熱分層與人體羽流）；
+不求解速度場，以等效擴散 D_eff 近似混合；無現場 CO₂ 時序校正，絕對濃度未經校正；
+O₂ 為由 CO₂ 代謝關係推導的代理值。健全性檢驗顯示空間模型較完全混合模型低約 22–35%。
+上述限制即為第四、五章「下一步」要補足的項目。
+本報告嵌入低載與滿載的代表性通風對比動畫（見前述圖示）；完整 9 支情境動畫（低/中/高/滿載 × 各通風量）為原始輸出，未隨本網頁發布。
+</div>
+
+<!-- ===================== 第 4 章 ===================== -->
+<h2 class="section-break">四、文獻對標</h2>
+<p>將 8 篇國際文獻整理為一張技術地圖，標示「現有研究的位置、本專案的位置、後續升級方向」。</p>
+
+<h3><span class="tag ally">佐證</span>問題真實、方法成熟</h3>
+<table>
+  <tr><th>文獻</th><th>佐證內容</th></tr>
+  <tr><td>② 西班牙無通風教室空氣分層</td><td>同場景實測 + CFD，證實人體散熱造成密度差 → 空氣分層惡化</td></tr>
+  <tr><td>⑤ EDIAQI 克羅埃西亞多儀器資料集</td><td>領域已建立「事件驅動」標準資料集，方法成熟</td></tr>
+  <tr><td>⑥ figshare 開放 IoT IAQ 資料集</td><td>IoT 感測路線成熟、格式乾淨、可複製</td></tr>
+  <tr><td>⑦ IEEE 大學教室 IoT + LSTM</td><td>同場景已有 IoT+AI 監控系統，產品可行性具背書</td></tr>
+</table>
+
+<h3><span class="tag road">升級路徑</span>本專案不足之處與對應解法</h3>
+<table>
+  <tr><th>文獻</th><th>對應的不足</th><th>升級方向</th></tr>
+  <tr><td>③ 新加坡 4 感測器低秩校正<br><span class="footnote">Jiang et al. 2016</span></td>
+      <td>本模型未校正</td>
+      <td>以 4 顆感測器校正 6 萬點熱圖 → 列為階段 1 第一順位</td></tr>
+  <tr><td>④ PINN 物理引導神經網路<br><span class="footnote">Wei &amp; Ooka 2023, Build. &amp; Env.</span></td>
+      <td>本模型不解速度場</td>
+      <td>16 感測器 PINN 重建效果勝過 106 個純資料感測器</td></tr>
+  <tr><td>① MINIBAT 法國完整實測<br><span class="footnote">Gresse et al. 2020</span></td>
+      <td>本模型為 2D 簡化</td>
+      <td>5 截面量測雷諾應力 → 完整版的對標終點</td></tr>
+  <tr><td>⑧ 開源 3D 風速計（522 美金）</td>
+      <td>本專案未量風速</td>
+      <td>以 522 美金成本量測垂直氣流</td></tr>
+</table>
+
+<div class="callout c-good">
+<b>升級路徑小結：</b>① MINIBAT 定義完整版的標準，③ 新加坡提供低成本校正方法（4 顆感測器），
+④ PINN 提供未來重建氣流場的方向（16 顆）。本專案的每項弱點皆有對應且成本可控的解法，
+其中現場校正（③）列為後續第一順位。
+</div>
+
+<h3>4.1 健康影響的學術依據</h3>
+<p>§2.2 的健康機制由以下文獻支撐——這些是「CO₂ 影響認知」最常被引用的依據：</p>
+<table>
+  <tr><th>文獻</th><th>核心發現</th></tr>
+  <tr><td><b>Satish et al. (2012)</b><br><span class="footnote">Environ. Health Perspect.</span></td>
+      <td>即使在常見室內濃度（1000、2500 ppm），人類決策能力與認知表現即顯著下降——是「CO₂ 本身即為室內污染物」的直接證據</td></tr>
+  <tr><td><b>Allen et al. (2016)</b><br><span class="footnote">CogFx Study, Environ. Health Perspect.</span></td>
+      <td>綠色建築 + 加強通風條件下，受試者認知評分明顯高於傳統高 CO₂ 環境，進一步佐證通風對認知的因果影響</td></tr>
+  <tr><td><b>ASHRAE 62.1</b></td>
+      <td>國際通用通風標準，規範維持可接受室內空品所需的最低通風率（本模型新風量即採其閱覽室類別）</td></tr>
+  <tr><td><b>WHO 室內空氣品質指南</b></td>
+      <td>針對室內常見污染物的健康風險評估與指引，作為閾值設定的健康背景</td></tr>
+</table>
+
+<!-- ===================== 第 5 章 ===================== -->
+<h2 class="section-break">五、解決方案：分階段投資 + App</h2>
+
+<p>本報告不提供宣稱可計算回本年限的成本效益總表——模型目前缺乏風機效率與用電數據，
+任何「節能 30%」的宣稱在現階段無法驗證。取而代之，提出一條<b>分階段、低風險（de-risk）</b>的投資路徑，
+每階段僅投入有限資源以解鎖下一個問題。</p>
+
+<table>
+  <tr><th>階段</th><th>內容</th><th>成本量級</th><th>解鎖項目</th></tr>
+  <tr><td><b>階段 0</b><br>(已完成)</td><td>問卷 + screening 模擬 + App demo</td><td>已投入</td>
+      <td>證明問題存在、團隊可執行完整流程</td></tr>
+  <tr><td><b>階段 1</b><br>(建議起點)</td><td>B1 裝設數顆 CO₂ 感測器，收集一週真實數據</td><td><b>極低</b><br>(千元台幣級)</td>
+      <td>校正模型、定出臨界點的精確位置</td></tr>
+  <tr><td><b>階段 2</b></td><td>以③低秩法校正 + ⑧的 522 美金 3D 風速計量氣流</td><td>中</td>
+      <td>補齊「未校正」「無速度場」兩項弱點</td></tr>
+  <tr><td><b>階段 3</b></td><td>CO₂ 觸發智慧循環扇 POC + 量測實際用電</td><td>中高</td>
+      <td>具備評估實際能耗節省的條件</td></tr>
+</table>
+
+<div class="callout c-key">
+<b>核心訴求：</b>up 因為目前無法精確估算成本效益，後續計畫若要繼續，我們建議先投入階段 1 的有限資源以取得校正數據，在進行後續的修正。
+階段 1 的測量的數據，能夠回答第三章臨界點的精確位置。
+</div>
+
+<h3>5.1 App 與解決方案的對應</h3>
+<p>AirSense App 為解決方案的使用者介面層與行為引導層：</p>
+<ul>
+  <li><b>即時空品地圖</b>：將感測器數據視覺化，對應 90% 使用者「想依空品選座位」的需求。</li>
+  <li><b>CO₂ 推播通知</b>：對應 82.5% 認為有用的回應——當某區逼近臨界點時提示使用者或觸發循環扇。</li>
+  <li><b>10 種語言（含 RTL）</b>：涵蓋國際學生與訪客。</li>
+</ul>
+
+<figure>
+  <img src="report_assets/NTU_AirSense_App_首頁動態.gif" alt="App 首頁桌面版動態畫面" style="max-width:100%;">
+  <figcaption>圖 5-1　AirSense App 首頁（桌面版頂部畫面）：即時 CO₂ 數字、右上方 CO₂ 警告卡、空氣品質狀態列、感測器統計皆為即時更新。</figcaption>
+</figure>
+
+<h3>5.2 致動設備：CO₂ 觸發智慧循環扇（提案）</h3>
+<p>核心邏輯是把「看不見的空氣品質」轉成「可操作的硬體回饋」。傳統 HVAC 為整區恆溫，難以處理局部死角；
+本專案<b>提案</b>以 CO₂ 感測器自動觸發智慧循環扇，針對死角做局部空氣擾動。</p>
+<div class="c-info callout">
+<b>觸發邏輯（提案）：</b>感測器即時數據傳至邊緣網關，當 CO₂ 達警告值（800 ppm）或臨界值（1200 ppm），
+連動智慧插座開啟循環扇，將新鮮空氣帶入循環死角。問卷中此方案獲 42.5% 偏好（最高）。
+</div>
+<div class="callout c-note">
+<b>待驗證：</b>循環扇方案目前<b>僅為提案，尚未實作驗證有效性</b>。連網架構（LoRaWAN / BLE Mesh）的
+布建、延遲、維護與總成本<b>均尚未評估</b>。實際成效需於階段 3 做 POC 並量測後方能宣稱。
+</div>
+
+<h3>5.3 行為助推：空品地圖的 Nudge 設計</h3>
+<p>90% 受訪者願用即時空品地圖選座。這不只是資訊展示，而是「助推（nudge）」策略：</p>
+<ul>
+  <li><b>主動分流</b>：引導學生避開高濃度擁擠區，自然散佈到通風較佳區域，減輕特定死角的瞬間 CO₂ 負荷。</li>
+  <li><b>預期管理</b>：使用者入座前即對該區環境有所預期，可望降低因悶熱提早離館的比例。</li>
+</ul>
+<div class="callout c-note">
+<b>行政邊界：</b>因總圖官方數據不公開，團隊規劃以<b>自行架設感測器（如 B1 A3 區）作為 POC</b>，
+證明實作能力並避開複雜行政流程——此為規劃方向，目前尚未實際部署。
+</div>
+
+<h3>5.4 線上體驗</h3>
+<div class="qr-box">
+  <img src="report_assets/qr_app.png" alt="App QR code">
+  <div>
+    <p style="margin:0 0 8px;"><b>已完成的雛形，掃碼即可開啟。</b></p>
+    <p style="margin:0; font-size:15px; color:var(--muted);">
+    目前運行模擬數據，用以展示從問卷、模擬到可上線產品的完整流程。<br>
+    <a href="https://air-sense-three.vercel.app">https://air-sense-three.vercel.app</a></p>
+  </div>
+</div>
+
+<!-- ===================== 第 6 章 ===================== -->
+<h2 class="section-break">六、國內外研究比較</h2>
+<p>下表對照國際文獻（來源 1–8）做法與本專案取向，並誠實標示差異與其代價。</p>
+<table>
+  <tr><th>比較面向</th><th>國際研究做法</th><th>NTU AirSense 取向</th><th>差異與取捨</th></tr>
+  <tr><td>感測器密度</td>
+      <td>少量感測器（新加坡僅 4 顆，來源③）或高精密儀器（3D 風速計，來源⑧）</td>
+      <td>規劃高密度感測網（提案）</td>
+      <td>國際偏「以少量數據推算全場」；本專案偏「增加覆蓋率」降低不確定性，代價是硬體與維護成本（尚未評估）</td></tr>
+  <tr><td>模擬建模</td>
+      <td>CFD 模型驗證（①②）或 PINN 重建流場（④）</td>
+      <td>CO₂ 傳輸 screening + 人流/趨勢預測（構想）</td>
+      <td>本專案偏實戰應用（連動設備），非純物理流場模擬；代價是物理精度較低（見 §3 限制）</td></tr>
+  <tr><td>空氣分層</td>
+      <td>實測室內溫濕度/CO₂ 分層（②）</td>
+      <td>以局部循環扇擾動破壞分層（提案）</td>
+      <td>把分層問題轉為可行動對策；惟本模型為 2D，未直接解出分層（見 §3 限制）</td></tr>
+  <tr><td>數據應用</td>
+      <td>多為靜態資料集或事件記錄（⑤⑥⑦）</td>
+      <td>即時地圖 + 自動連動 + 預測的閉環構想</td>
+      <td>結合行為導引（App）與自動控制（IoT）的完整閉環；惟自動控制部分尚為提案</td></tr>
+</table>
+<div class="callout c-good">
+<b>跨領域整合：</b>本專案結合環工的氣流擴散模擬、資工的 IoT 架構、行為科學的數據分析。
+與國際研究最大的差異在於<b>取向</b>（實戰閉環 vs 學術驗證），而非宣稱在精度上勝過既有研究。
+</div>
+
+<!-- ===================== 附錄 ===================== -->
+<h2 class="section-break">附錄</h2>
+<h3>A. 參考文獻</h3>
+<ol style="font-size:14px;">
+  <li>Gresse, T., Merlier, L., &amp; Kuznik, F. (2020). <i>Detailed airflow dynamics and temperature data of axisymmetric and anisothermal jets developing in a room (MINIBAT).</i></li>
+  <li>西班牙無通風教室空氣分層研究 (PMC11233956).</li>
+  <li>Jiang, C., Soh, Y.C., Li, H., et al. (2016). <i>CFD results calibration from sparse sensor observations with a case study for indoor thermal map.</i></li>
+  <li>Wei, C., &amp; Ooka, R. (2023). <i>Indoor airflow field reconstruction using physics-informed neural network.</i> Building and Environment.</li>
+  <li>EDIAQI multi-instrument indoor air dataset (Nature Sci. Data, 2025).</li>
+  <li>Open IoT IAQ dataset, figshare (PM2.5/PM10/CO₂/T/RH).</li>
+  <li>IEEE DataPort — IoT-based indoor air quality management for education.</li>
+  <li>Open-source 3D anemometer design (~US$522, PMC12182377).</li>
+  <li>Satish, U., et al. (2012). <i>Is CO₂ an Indoor Pollutant?</i> Environ. Health Perspect.</li>
+  <li>Allen, J.G., et al. (2016). <i>Cognitive function scores...</i> Environ. Health Perspect.</li>
+  <li>ASHRAE 62.1；Persily &amp; de Jonge (2017) CO₂ generation rates；NIST TN 2213.</li>
+  <li>WHO Indoor Air Quality Guidelines（室內常見污染物健康風險評估與指引）.</li>
+</ol>
+
+<h3>B. 交付清單</h3>
+<ul style="font-size:14px;">
+  <li>本報告（中文 / 英文 HTML → PDF）</li>
+  <li>問卷統計分析報告（含 Wilson CI / Fisher / Mann-Whitney / Cronbach α）+ stats.json</li>
+  <li>COMSOL CO₂ screening 報告 + 圖表 + 9 支 GIF 動畫</li>
+  <li>NTU AirSense App（線上 + GitHub 原始碼）</li>
+</ul>
+
+<p class="footnote" style="margin-top:40px;">
+NTU AirSense 期末報告 · 2026 · 問卷數字來自 N=40 pilot 問卷，CO₂ 數值來自 COMSOL screening 模型（2026-05-27），
+均已於正文標註適用範圍與限制。HTML 版的模擬動畫為 GIF；列印 PDF 時自動切換為靜態快照。
+</p>
+
+</div>
+</body>
+</html>
